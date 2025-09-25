@@ -1,0 +1,21 @@
+﻿@model string
+@{
+    ViewData["Title"] = "Publish to LinkedIn";
+}
+
+<div class="max-w-xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-2xl">
+    <h2 class="text-xl font-bold mb-4">Publish Post</h2>
+
+    <form asp-action="Publish" method="post">
+        <input type="hidden" name="userId" value="@ViewBag.UserId" />
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold">Post Text</label>
+            <textarea name="text" class="w-full border p-2 rounded"></textarea>
+        </div>
+
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+            Post to LinkedIn
+        </button>
+    </form>
+</div>

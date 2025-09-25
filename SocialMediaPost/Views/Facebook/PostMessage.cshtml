@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Post to Facebook";
+}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="bg-white shadow-lg rounded-2xl min-w-md px-20 py-20">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Post a Message</h2>
+
+        @if (Model != null && !string.IsNullOrEmpty(Model.PostId))
+        {
+            <div class="font-semibold space-y-2 bg-white shadow-lg rounded-2xl w-full px-20 py-10">
+                <p class="text-green-600 text-center">Post published successfully!</p>
+                <p><strong>Page ID:</strong> @Model.PageId</p>
+                <p><strong>Post ID:</strong> @Model.PostId</p>
+
+                <div class="flex gap-5 justify-center items-center">
+                    <button type="button"
+                            onclick="window.open('@Model.Permalink', '_blank')"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow">
+                        View on Facebook
+                    </button>
+
+                    <a asp-controller="Facebook" asp-action="PostMessage"
+                       class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow inline-block text-center">
+                        Post Another Message
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Index"
+                       class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow inline-block text-center">
+                        Go Home
+                    </a>
+                </div>
+                
+            </div>
+        }
+
+        else
+        {
+            <form asp-action="PostMessage" method="post">
+                <textarea name="message" rows="4" class="w-full border rounded-lg p-3 mb-4 focus:outline-none" placeholder="Write your message here..."></textarea>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg">
+                    Post to Facebook
+                </button>
+            </form>
+        }
+    </div>
+</div>

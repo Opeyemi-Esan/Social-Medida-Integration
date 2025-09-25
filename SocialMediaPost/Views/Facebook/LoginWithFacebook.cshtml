@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Login with Facebook";
+}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="bg-white shadow-lg rounded-2xl p-8 text-center max-w-md w-full">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Connect with Facebook</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <p class="text-red-500">@ViewBag.Error</p>
+        }
+        else
+        {
+            <a href="@ViewBag.AuthUrl"
+               class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200">
+                Login with Facebook
+            </a>
+        }
+    </div>
+</div>
